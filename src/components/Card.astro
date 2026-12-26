@@ -1,0 +1,9 @@
+---
+import Tiles from './Tiles.astro'; import Pack from './Pack.astro';
+const { p, i = 1 } = Astro.props;
+---
+<a class="card" href={`/products/${p.slug}/`} style={`--c1:${p.c1};--c2:${p.c2}`} data-cat={p.cat} data-text={`${p.name} ${p.type} ${p.category.name} ${p.short} ${p.benefits.join(' ')}`.toLowerCase()}>
+  <Tiles seed={i + 2} cols={3} rows={4} />
+  <div class="shot"><Pack p={p} three={false} /></div>
+  <h3>{p.name}</h3><p>{p.short}</p><p class="size">{p.sizes.map((s) => s[0]).join(', ')}</p>
+</a>

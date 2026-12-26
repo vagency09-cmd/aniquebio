@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro'; import Pack from '../components/Pack.astro'; import Tiles from '../components/Tiles.astro'; import Finder from '../components/Finder.astro'; import Cta from '../components/Cta.astro';
+import { bySlug as P, categories, inCategory, products, packCount } from '../data/products.js'; import { register } from '../data/caa.js'; import { site } from '../data/site.js';
+const water = ['marine-mix', 'amsol', 'eco-power'].map((s) => P[s]);
+const organs = [
+  { k: 'shell', name: 'Shell', p: P['nutrimin-plus'], text: 'Spirulina and amino acids in Nutrimin Plus help shrimp shed the old shell and form the new one.' },
+  { k: 'hepa', name: 'Hepatopancreas', p: P['hepano-guard'], text: 'Hepano Guard strengthens it, improves appetite and helps the shrimp gain weight.' },
+  { k: 'gut', name: 'Gut', p: P['gut-shield'], text: 'Gut Shield removes pathogenic bacteria and breaks feed into a form shrimp absorb easily. FCR improves.' },
+  { k: 'body', name: 'Immunity', p: P['nutri-c'], text: 'Nutri-C reduces stress when the weather turns, and promotes calcium absorption.' },
+];
+const floor = ['rich-earth', 'zeolite-pro', 'star-ps'].map((s) => P[s]);
+---
+<Base title="Anique Bio Solutions | Aqua medicines and health care products" desc="Aqua medicines and health care products for shrimp and fish farming, from Anique Bio Solutions, Hyderabad. ISO 9001:2015 certified company." stage="home">
+<div class="pond" data-pond data-head="dark">
+  <section class="hero" data-hero data-head="light">
+    <h1><span data-line="expanded">Health runs</span>{' '}<br /><span data-line="expanded">deep.</span></h1>
+    <i class="wl" data-waterline></i>
+    <div class="trio">
+      <div class="t1"><Pack p={P['min-power']} eager from="-40" to="46" z="-90" lean="-5" /></div>
+      <div class="t2"><Pack p={P['santreat']} eager from="-48" to="60" z="30" lean="5" /></div>
+      <div class="t3"><Pack p={P['eco-power']} eager from="-30" to="52" z="120" lean="-7" /></div>
+    </div>
+    <div class="swim" data-shrimp="free" data-face="-1"></div>
+    <div class="under"><p class="lede">Aqua medicines and health care products for shrimp, fish and the ponds they live in.</p><div class="btns"><a class="btn" href="/products/">See the products</a><a class="btn line" href="/pond-problems/">Start from a pond problem</a></div></div>
+  </section>
+
+  <section class="water" data-shoal>
+    <div class="ring" aria-hidden="true"><i data-school></i></div>
+    <header class="wrap"><h2 data-press="104">First, the water.</h2><p class="lede" data-rise>Healthy shrimp and fish need minerals, live bacteria and no ammonia.</p></header>
+    {water.map((p, i) => (
+      <article class:list={['row', 'wrap', { flip: i % 2 }]}>
+        <div class="shot"><Pack p={p} from="-75" to="75" /></div>
+        <div class="txt" data-rise="kids"><h3>{p.name}</h3><ul>{p.benefits.slice(0, 3).map((b) => <li>{b}</li>)}</ul><a class="btn line" href={`/products/${p.slug}/`}>About {p.name}</a></div>
+      </article>
+    ))}
+    <i class="pass" data-shrimp="free" data-face="1"></i>
+  </section>
+
+  <section class="animal" data-scene>
+    <div class="hold"><h2 class="wrap" data-press="104">Then, the shrimp.</h2><i class="body" data-shrimp="study" data-face="-1"></i></div>
+    <div class="steps wrap">{organs.map((o) => (
+      <article class="step" data-organ={o.k}><div class="txt"><h3>{o.name}</h3><p>{o.text}</p><a class="go" href={`/products/${o.p.slug}/`}>About {o.p.name}</a></div><div class="shot"><Pack p={o.p} from="-80" to="80" z="60" /></div></article>
+    ))}</div>
+  </section>
+
+  <section class="bed">
+    <h2 class="wrap" data-press="104">Last, the pond bottom.</h2>
+    <div class="stands wrap">{floor.map((p, i) => (
+      <a href={`/products/${p.slug}/`} class={`s${i}`}><div class="shot"><Pack p={p} from="-64" to="50" float="0" stand z={i === 1 ? 70 : 0} /></div><div class="cap"><h3>{p.name}</h3><p>{p.short}</p></div></a>
+    ))}</div>
+    <i class="floor" data-floor></i>
+  </section>
+  <aside class="gauge" data-gauge aria-hidden="true"><i class="rope"></i><svg class="disc" viewBox="-1 -1 2 2"><circle r="1" fill="#fff" /><path d="M0 0V-1A1 1 0 0 1 1 0ZM0 0V1A1 1 0 0 1-1 0Z" fill="#06201f" /></svg><output>0.0 m</output></aside>
+</div>
+
+<section class="range over bg-paper" data-rail data-head="light" aria-labelledby="range-h">
+  <div class="view"><div class="track" data-track>
+    <div class="intro"><h2 id="range-h">{products.length} products. {packCount} pack sizes.</h2><p class="lede">Nine ranges of aqua health care, from the pond surface to the soil.</p><a class="btn" href="/products/">Open the catalogue</a></div>
+    {categories.map((c, i) => { const list = inCategory(c.slug); return (
+      <div class="bay" style={`--c1:${c.c1};--c2:${c.c2};--n:${list.length}`}>
+        <Tiles seed={i * 3 + 4} cols={list.length > 2 ? 6 : 4} rows={3} />
+        <header><h3><a href={`/range/${c.slug}/`}>{c.name}</a></h3><p>{c.line}</p></header>
+        <div class="shelf">{list.map((p) => <a class="stand" href={`/products/${p.slug}/`}><div class="up"><Pack p={p} three={false} /></div><span>{p.name}</span></a>)}</div>
+      </div> ); })}
+  </div></div>
+</section>
+
+<section class="sec over bg-2" data-head="light"><div class="wrap"><h2 data-press="96">What do you see in the pond?</h2><Finder /></div></section>
+
+<section class="proof over bg-deep" data-head="dark">
+  <div class="pic"><img src="/img/harvest-net.webp" alt="Four farmers hauling a full net of shrimp out of a pond at sunrise" width="1600" height="900" loading="lazy" data-drift="7" /></div>
+  <div class="wrap sec txt"><h2 data-press="96">Checked before it reaches your bund.</h2>
+    <dl class="spec" data-rise><div><dt>Government register</dt><dd>{register.length} Anique products are listed by the Coastal Aquaculture Authority as antibiotic-free inputs.</dd></div><div><dt>Quality system</dt><dd>ISO 9001:2015 certified company.</dd></div><div><dt>Every batch</dt><dd>Tested as raw material, during production and as a finished product.</dd></div></dl>
+    <a class="btn" href="/quality/">See the registration numbers</a></div>
+</section>
+
+<section class="sec over bg-paper reach" data-head="light"><div class="wrap"><h2 data-press="96">Where we supply.</h2>
+  <ul class="states" data-rise>{site.states.map((s) => <li>{s}</li>)}{site.exports.map((s) => <li class="ex">{s}</li>)}</ul>
+  <p class="lede">Ten Indian states, with exports to Bangladesh and Vietnam. We appoint dealers and support farms on the ground.</p><a class="btn" href="/dealers/">Become a dealer</a></div></section>
+<Cta />
+</Base>
+
+<style>
+  .pond { position: relative; z-index: 1; color: #fff; background: linear-gradient(180deg, transparent 0, transparent min(57svh, 57vw + 8rem), #2f9c8a 0, #13746f calc(57svh + 9rem), #0a4c52 42%, #05302f 100%); }
+  .pond::before { content: ''; position: absolute; inset: 0 0 auto; height: 57svh; z-index: -1; background: linear-gradient(rgb(251 239 213 / .62), rgb(245 242 230 / .5)), url(/img/aerator-sunrise.webp) 50% 0 / cover; }
+  :global(.gl-on) .pond { background: none; } :global(.gl-on) .pond::before { display: none; }
+  .hero { position: relative; height: 100svh; min-height: 39rem; --headbg: var(--water); }
+  .hero .wl { position: absolute; top: 57%; left: 0; width: 1px; height: 1px; }
+  .hero h1 { position: absolute; left: calc(var(--pad) - .04em); top: 57%; transform: translateY(-77%); font-size: min(10.6vw, 21.5svh); --w: 125; line-height: .93; color: var(--ink); letter-spacing: 0; white-space: nowrap; }
+  :global(.gl-on.gl-text) .hero h1 { color: transparent; }
+  .trio > div { position: absolute; } .t1 { height: 47svh; right: 25vw; top: 46svh; } .t2 { height: 44svh; right: 6vw; top: 48svh; } .t3 { height: 27svh; right: 17.5vw; top: 68svh; }
+  .swim { position: absolute; width: min(25vw, 42svh); height: 14svh; left: 27vw; top: 66%; }
+  .under { position: absolute; left: var(--pad); bottom: clamp(1.4rem, 6svh, 4rem); width: min(29rem, 34vw); display: grid; gap: 1.3rem; } .under .btn { --gapc: transparent; } .under .btns { width: max-content; max-width: 60vw; }
+  .water { position: relative; padding-top: 14vh; } .water header { display: grid; gap: 1rem; position: relative; }
+  .ring { position: absolute; inset: 40vh 0 0; pointer-events: none; } .ring i { position: sticky; display: block; top: 18vh; height: 64vh; width: min(64vw, 92vh); margin-inline: auto; }
+  .row { min-height: 104vh; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 4vw; } .row .shot { height: min(66vh, 54vw); } .row.flip .shot { order: 2; }
+  .row h3, .step h3 { font-size: var(--t-xl); --w: 96; font-weight: 800; line-height: .95; } .row .txt { display: grid; gap: 1.6rem; justify-items: start; } .row li { font-size: clamp(1.15rem, 1.6vw, 1.6rem); line-height: 1.32; padding: .75rem 0 .6rem; border-top: 1px solid rgb(255 255 255 / .34); max-width: 30ch; width: 40vw; } .row li:last-child { border-bottom: 1px solid rgb(255 255 255 / .34); }
+  .pass { position: absolute; right: 8vw; top: 11vh; width: min(30vw, 24rem); height: 12rem; }
+  .animal { position: relative; } .hold { position: sticky; top: 0; height: 100vh; overflow: clip; } .hold h2 { padding-top: 13vh; } .hold .body { position: absolute; left: 38vw; top: 17vh; width: min(60vw, 108vh); height: 66vh; }
+  .steps { position: relative; margin-top: -58vh; padding-bottom: 22vh; } .step { min-height: 92vh; display: grid; grid-template-columns: minmax(0, 24rem) 1fr; align-items: center; } .step .txt { display: grid; gap: .9rem; } .step h3 { font-size: clamp(2rem, 3.6vw, 3.6rem); --w: 86; } .step p { font-size: clamp(1.12rem, 1.4vw, 1.4rem); line-height: 1.4; max-width: 30ch; } .step .shot { height: min(40vh, 22rem); justify-self: start; align-self: end; margin: 0 0 -5vh 17vw; }
+  .bed { position: relative; min-height: 150vh; padding-top: 16vh; } .bed .floor { position: absolute; bottom: 50vh; left: 0; width: 1px; height: 1px; }
+  .stands { position: absolute; inset: auto 0 0; height: 104vh; display: grid; grid-template-columns: .82fr 1.1fr 1fr; gap: 3vw; align-items: end; } .stands a { text-decoration: none; display: grid; grid-template: auto 1fr / minmax(0, 1fr); } .stands .shot { display: flex; align-items: flex-end; justify-content: center; } .stands .s0 .shot { height: 38vh; } .stands .s1 .shot { height: 56vh; } .stands .s2 .shot { height: 43vh; } .cap { height: 32vh; padding-top: 5vh; text-align: center; display: grid; align-content: start; justify-items: center; gap: .4rem; text-shadow: 0 1px 14px rgb(20 10 0 / .8); } .cap h3 { font-size: clamp(1.4rem, 2.3vw, 2.3rem); } .cap p { max-width: 24ch; }
+  .gauge { position: fixed; right: clamp(.5rem, 1.5vw, 1.4rem); top: 0; height: 100vh; width: 3.6rem; z-index: 3; opacity: 0; transition: opacity .4s; pointer-events: none; } .gauge.is-on { opacity: 1; } .gauge .rope { position: absolute; left: 50%; top: 0; width: 1.5px; height: 100%; transform-origin: top; transform: scaleY(calc(.16 + var(--p, 0) * .64)); background: rgb(255 255 255 / .8); } .gauge .disc { position: absolute; left: calc(50% - 1.15rem); top: calc(16vh + var(--p, 0) * 64vh - 1.15rem); width: 2.3rem; height: 2.3rem; } .gauge output { position: absolute; width: 100%; text-align: center; top: calc(16vh + var(--p, 0) * 64vh + 1.6rem); font-weight: 650; font-variant-numeric: tabular-nums; }
+
+  .range .track { display: flex; } .range .intro { flex: none; width: min(86vw, 40rem); padding: 0 var(--pad); display: grid; align-content: center; justify-items: start; gap: 1.5rem; } .range .intro h2 { --w: 100; }
+  .bay { position: relative; flex: none; color: #fff; background: var(--c1); display: flex; flex-direction: column; overflow: clip; padding: 0 clamp(1.5rem, 3vw, 3.4rem); } .bay header { position: relative; z-index: 1; padding-top: 13vh; min-height: 34vh; } .bay h3 { font-size: clamp(2rem, 3.7vw, 3.8rem); --w: 94; font-weight: 800; } .bay h3 a { text-decoration: none; } .bay h3 a:hover { text-decoration: underline; } .bay header p { margin-top: .7rem; max-width: 30ch; font-size: 1.18rem; } .bay :global(.tiles) { right: 0; bottom: 0; height: 74%; width: auto; }
+  .shelf { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: clamp(1rem, 2.3vw, 2.6rem); margin-top: auto; padding-bottom: 8vh; } .stand { text-decoration: none; display: grid; gap: 1.1rem; justify-items: center; flex: none; perspective: 900px; } .stand .up { height: 43vh; transition: transform .45s cubic-bezier(.2, .9, .25, 1.15); transform-origin: 50% 100%; } .stand:hover .up, .stand:focus-visible .up { transform: translateY(-2vh) scale(1.05); } .stand span { font-weight: 620; font-size: 1.15rem; } .stand :global(.nophoto) { background: var(--c1); width: 13rem; height: 34vh; margin-top: 9vh; aspect-ratio: auto; }
+  :global(.rail-on) .range .view { position: sticky; top: 0; height: 100vh; overflow: clip; } :global(.rail-on) .range .track { height: 100%; width: max-content; }
+  :global(html:not(.rail-on)) .range .view { overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; } :global(html:not(.rail-on)) .bay, :global(html:not(.rail-on)) .intro { scroll-snap-align: start; min-height: min(46rem, 88svh); } :global(html:not(.rail-on)) .stand .up { height: 17rem; } :global(html:not(.rail-on)) .bay header { padding-top: 3rem; min-height: 13rem; }
+
+  .proof .pic { height: min(74vh, 46vw); min-height: 19rem; overflow: clip; } .proof .pic img { width: 100%; height: 116%; margin-top: -4%; object-fit: cover; object-position: 50% 40%; } .proof .txt { display: grid; gap: 2.4rem; justify-items: start; padding-top: clamp(3rem, 6vw, 6rem); } .proof .spec { width: 100%; max-width: 62rem; } .proof .btn { --gapc: var(--deep); }
+  .reach .wrap { display: grid; gap: 2.2rem; justify-items: start; } .states { display: flex; flex-wrap: wrap; gap: .1em .55em; font: 800 clamp(1.6rem, 4.1vw, 4.1rem)/1.12 var(--display); font-stretch: 92%; letter-spacing: -.01em; } .states .ex { color: var(--blue); }
+
+  @media (max-width: 760px) {
+    .hero { min-height: 42rem; } .hero .wl { top: 46%; } .hero h1 { top: 46%; font-size: 13.4vw; --w: 100; left: 4.6vw; transform: translateY(-77%); }
+    .pond { background: linear-gradient(180deg, transparent 0, transparent 46svh, #2f9c8a 0, #13746f calc(46svh + 9rem), #0a4c52 42%, #05302f 100%); } .pond::before { height: max(46svh, 19.4rem); }
+    .t1 { height: 27svh; right: auto; left: 6vw; top: 48.5svh; } .t2 { height: 28svh; right: 6vw; top: 45svh; } .t3 { height: 15svh; right: 30vw; top: 61.5svh; } .swim { width: 62vw; left: 30vw; top: 11%; height: 6rem; display: none; }
+    .under { width: auto; right: var(--pad); bottom: 1.6rem; gap: 1rem; } .under .btns { max-width: none; width: auto; } .under .btn { flex: 1 1 auto; } .under .lede { font-size: 1.14rem; }
+    .row { grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 96vh; gap: 2rem; padding-block: 3rem; } .row .shot { height: 42vh; } .row.flip .shot { order: 0; } .row li { width: auto; max-width: none; } .ring i { width: 100%; top: 2vh; height: 50vh; } .pass { top: -5vh; right: 4vw; width: 46vw; height: 8rem; }
+    .hold .body { left: 2vw; width: 98vw; top: 16vh; height: 44vh; } .hold h2 { padding-top: 11vh; } .steps { margin-top: -30vh; } .step { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: end; min-height: 90vh; gap: 1rem; } .step .shot { height: 24vh; margin: 0; } .step h3 { font-size: min(6.1vw, 1.7rem); --w: 84; }
+    .bed { min-height: 132vh; } .bed .floor { bottom: 46vh; } .stands { height: 88vh; gap: .4rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.05fr); padding-inline: .8rem; } .stands .s0 .shot { height: 19vh; } .stands .s1 .shot { height: 26vh; } .stands .s2 .shot { height: 21vh; } .cap { height: 34vh; padding-top: 4vh; } .cap h3 { font-size: 1.12rem; } .cap p { font-size: 1rem; line-height: 1.25; text-wrap: balance; } .gauge { display: none; }
+  }
+</style>

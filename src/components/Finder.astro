@@ -1,0 +1,18 @@
+---
+import Pack from './Pack.astro'; import { problems, bySlug } from '../data/products.js';
+---
+<div class="finder" data-finder>
+  <div class="list" role="tablist" aria-label="Pond problems" aria-orientation="vertical">{problems.map((q, i) => <button role="tab" id={`t-${q.id}`} aria-controls={`p-${q.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{q.see}</button>)}</div>
+  <div class="panes">{problems.map((q, i) => (
+    <div role="tabpanel" id={`p-${q.id}`} aria-labelledby={`t-${q.id}`} hidden={i !== 0}>
+      <p class="say">{q.say}</p>
+      <div class="fix">{q.fix.map((s) => bySlug[s]).map((p) => <a href={`/products/${p.slug}/`}><div class="shot"><Pack p={p} three={false} /></div><b>{p.name}</b></a>)}</div>
+    </div>))}</div>
+</div>
+<style>
+  .finder { display: grid; grid-template-columns: minmax(17rem, 1fr) 1.45fr; gap: clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+  .list { display: grid; border-top: 2px solid var(--ink); } .list button { text-align: left; border: 0; background: none; padding: .74rem 1rem .58rem 0; min-height: 2.9rem; font-size: 1.18rem; line-height: 1.2; font-weight: 520; border-bottom: 1px solid rgb(11 42 41 / .24); cursor: pointer; transition: padding .25s, background .25s; } .list button:hover { padding-left: .5rem; } .list button[aria-selected='true'] { background: var(--ink); color: #fff; padding-left: 1rem; font-weight: 640; }
+  .panes { position: sticky; top: 6rem; min-height: 32rem; background: var(--water); color: #fff; border-radius: 2rem 2rem 2rem .5rem; padding: clamp(1.4rem, 3vw, 2.8rem); overflow: clip; } .say { font-size: clamp(1.3rem, 2vw, 1.95rem); line-height: 1.25; max-width: 27ch; font-weight: 560; }
+  .fix { display: flex; align-items: flex-end; justify-content: safe center; gap: clamp(.8rem, 2vw, 2rem); margin-top: 2rem; perspective: 1000px; } .fix a { text-decoration: none; display: grid; gap: .9rem; text-align: center; flex: 0 1 auto; min-width: 0; } .fix a:hover b { text-decoration: underline; } .fix .shot { height: clamp(9rem, 19vw, 18rem); }
+  @media (max-width: 900px) { .finder { grid-template-columns: minmax(0, 1fr); } .list { display: flex; flex-wrap: wrap; gap: .5rem; border: 0; } .list button { border: 2px solid var(--ink); border-radius: 99px; padding: .5rem 1rem .4rem; font-size: 1.04rem; } .list button:hover, .list button[aria-selected='true'] { padding-left: 1rem; } .panes { position: static; min-height: 25rem; } .fix .shot { height: 10.5rem; } .fix { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 1.6rem 1rem; } .fix a { align-self: end; } }
+</style>

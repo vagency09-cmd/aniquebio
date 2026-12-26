@@ -1,0 +1,12 @@
+---
+// A pack photo that the 3D stage replaces with a solid when WebGL is available.
+const { p, three = true, eager = false, alt, from, to, mode, float, z, lean, stand, drag, ...rest } = Astro.props;
+const d = p.pack; const attrs: Record<string, any> = three && d ? { 'data-pack': p.slug, 'data-rim': p.c2, 'data-from': from, 'data-to': to, 'data-mode': mode, 'data-float': float, 'data-z': z, 'data-lean': lean, 'data-stand': stand ? '' : undefined, 'data-drag': drag ? '' : undefined } : {};
+---
+{d ? (
+  <div class="pack" style={`--a:${d.aspect}`} {...attrs} {...(drag ? { tabindex: 0, role: 'img', 'aria-label': `${p.name} pack. Drag or use the arrow keys to turn it.` } : {})} {...rest}>
+    <img src={`/packs/${p.slug}.webp`} width={d.w} height={d.h} alt={drag ? '' : (alt ?? `${p.name} pack`)} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </div>
+) : (
+  <div class="nophoto"><b>{p.name}</b><span>Pack photo to come</span></div>
+)}

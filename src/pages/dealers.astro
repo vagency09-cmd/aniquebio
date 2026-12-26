@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'; import Cta from '../components/Cta.astro'; import { site } from '../data/site.js'; import { products, packCount } from '../data/products.js';
+---
+<Base title="Dealers and technical support | Anique Bio Solutions" desc="Dealership for Anique aqua medicines and health care products, with technical support. Supplying ten Indian states, Bangladesh and Vietnam." head="light">
+<section class="top" data-head="light"><img src="/img/farm-aerial-day.webp" alt="Large shrimp ponds with paddlewheel aerators running" width="1600" height="900" fetchpriority="high" data-drift="6" /><div class="wrap"><h1>Stock the range.</h1><p class="lede">{products.length} aqua health care products in {packCount} pack sizes, with a technical team behind them.</p></div></section>
+<section class="sec wrap"><dl class="spec big"><div><dt>Dealership</dt><dd>We appoint dealers across the states we serve. Tell us your town and the farms you cover.</dd></div><div><dt>Technical support</dt><dd>Our team gives on-the-ground help to improve farm performance.</dd></div><div><dt>Consultation</dt><dd>Send your water report and days of culture, and we will suggest a plan for the pond.</dd></div><div><dt>Export</dt><dd>We already ship to Bangladesh and Vietnam.</dd></div></dl></section>
+<section class="sec over bg-2" data-head="light"><div class="wrap"><h2 data-press="92">Where we supply.</h2><ul class="states">{site.states.map((s) => <li>{s}</li>)}{site.exports.map((s) => <li class="ex">{s}</li>)}</ul></div></section>
+<Cta title="Ask about a dealership." text="Your name, your town and a phone number are enough to start." /></Base>
+<style>
+  .top::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 11rem; background: linear-gradient(rgb(255 246 228 / .86), rgb(255 246 228 / .5) 45%, transparent); }
+  .top { position: relative; height: 84svh; min-height: 32rem; overflow: clip; display: grid; align-items: end; color: #fff; } .top img { position: absolute; inset: -8% 0 auto; width: 100%; height: 116%; max-width: none; object-fit: cover; } .top::after { content: ''; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgb(6 32 31 / .86)); } .top .wrap { position: relative; z-index: 1; padding-bottom: clamp(2rem, 7vh, 5rem); display: grid; gap: 1rem; } .top h1 { font-size: min(10vw, 10rem); --w: 118; }
+  .big dt { font: 800 clamp(1.4rem, 2.4vw, 2.3rem)/1.05 var(--display); font-stretch: 100%; } .big > div { grid-template-columns: 1fr 1.4fr; padding-block: 1.7rem 1.4rem; } .big dd { font-size: 1.25rem; } @media (max-width: 700px) { .big > div { grid-template-columns: minmax(0, 1fr); } }
+  .states { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .1em .55em; font: 800 clamp(1.6rem, 4.1vw, 4.1rem)/1.12 var(--display); font-stretch: 92%; } .ex { color: var(--blue); }
+</style>

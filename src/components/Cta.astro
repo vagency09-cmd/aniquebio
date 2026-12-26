@@ -1,0 +1,9 @@
+---
+import Tiles from './Tiles.astro'; import { site } from '../data/site.js';
+const { title = 'Talk to us about your pond.', text = 'Tell us what you see in the pond. We will tell you which product fits.', product } = Astro.props;
+---
+<section class="cta sec over" data-head="light">
+  <Tiles cols={5} rows={5} seed={11} a="rgb(255 255 255 / .34)" b="rgb(176 82 0 / .28)" />
+  <div class="wrap in"><h2 data-press="100">{title}</h2><p class="lede">{text}</p>
+    <div class="btns"><a class="btn" href={product ? `/contact/?product=${encodeURIComponent(product)}` : '/contact/'}>Send an enquiry</a><a class="btn line" href={site.phoneHref}>Call {site.phone}</a>{site.whatsapp && <a class="btn line" href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a>}</div></div>
+</section>

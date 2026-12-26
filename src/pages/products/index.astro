@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro'; import Card from '../../components/Card.astro'; import Cta from '../../components/Cta.astro'; import { products, categories } from '../../data/products.js';
+---
+<Base title="Aqua health care products | Anique Bio Solutions" desc="All 25 Anique aqua medicines and health care products for shrimp and fish: minerals, probiotics, feed supplements, feed additives, ammonia control, soil, EDTA, snail control and sanitizers.">
+<section class="wrap top"><h1>Every pack we make.</h1><div><p class="lede">Aqua medicines and health care products. Filter or search below.</p><label class="find"><span>Search products</span><input type="search" data-search autocomplete="off" /></label></div></section>
+<section class="wrap tools">
+  <div class="chips" role="group" aria-label="Filter by range"><button data-filter="all" aria-pressed="true">All</button>{categories.map((c) => <button data-filter={c.slug} aria-pressed="false">{c.name}</button>)}</div><p data-count aria-live="polite">{products.length} products</p></section>
+<section class="wrap list"><div class="cards" data-grid>{products.map((p, i) => <Card p={p} i={i} />)}</div><p class="none lede" data-none hidden>No product matches that. Try a shorter word, or <a href="/contact/">ask us</a>.</p></section>
+<Cta /></Base>
+<style>
+  .top { padding-top: clamp(7rem, 11vw, 9.5rem); display: grid; grid-template-columns: 1.7fr 1fr; gap: 1.4rem 4vw; align-items: end; } .top > div { display: grid; gap: 1.1rem; } @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } } .tools { padding-top: 2.2rem; padding-bottom: 1.6rem; display: grid; gap: 1.1rem; } .find { display: grid; gap: .4rem; max-width: 30rem; font-weight: 620; } .find input { height: 3.2rem; border: 2px solid var(--ink); border-radius: 99px; background: #fff; padding: .2rem 1.4rem 0; font-weight: 450; font-size: 1.12rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .55rem; } .chips button { min-height: 2.75rem; padding: .5rem 1.15rem .38rem; border-radius: 99px; border: 2px solid var(--ink); background: none; font-weight: 580; cursor: pointer; transition: background .2s, color .2s; } .chips button:hover { background: var(--paper-2); } .chips button[aria-pressed='true'] { background: var(--ink); color: #fff; } .list { padding-bottom: var(--sec); min-height: 40rem; }
+  .top h1 { font-size: clamp(2.6rem, 6.4vw, 6.6rem); }
+</style>

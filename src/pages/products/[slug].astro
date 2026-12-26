@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro'; import Pack from '../../components/Pack.astro'; import Card from '../../components/Card.astro'; import Cta from '../../components/Cta.astro'; import Tiles from '../../components/Tiles.astro';
+import { products, inCategory, problems, bySlug } from '../../data/products.js'; import { caaFor } from '../../data/caa.js'; import { longest } from '../../data/emwidth.js'; import { site } from '../../data/site.js';
+export const getStaticPaths = () => products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props, caa = caaFor(p.slug), solves = problems.filter((q) => q.fix.includes(p.slug));
+let more = inCategory(p.cat).filter((x) => x.slug !== p.slug); for (const q of solves) for (const s of q.fix) if (s !== p.slug && !more.some((m) => m.slug === s)) more.push(bySlug[s]); more = more.slice(0, 4);
+const i = products.findIndex((x) => x.slug === p.slug), next = products[(i + 1) % products.length];
+const schema = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.short, brand: { '@type': 'Brand', name: 'Anique' }, category: p.category.name, ...(p.pack ? { image: `${site.url}/packs/${p.slug}.webp` } : {}) };
+---
+<Base title={`${p.name} | ${p.type} | Anique Bio Solutions`} desc={`${p.name}: ${p.short} Pack sizes: ${p.sizes.map((s) => s[0]).join(', ')}.`} stage={p.pack ? 'packs' : undefined} head="dark" image={p.pack ? `/packs/${p.slug}.webp` : undefined} schema={schema}>
+<div style={`--c1:${p.c1};--c2:${p.c2};--headbg:${p.c1}`}>
+<section class:list={['hero', { bare: !p.pack }]} data-head="dark">
+  <Tiles cols={5} rows={5} seed={i + 5} />
+  <h1 style={`--em:${longest(p.name)};--a:${p.pack?.aspect ?? 0}`}>{p.name.split(' ').map((w, k) => <>{k ? ' ' : ''}<span style="white-space:nowrap">{w}</span></>)}</h1>
+  {p.pack && <div class="shot"><Pack p={p} eager drag from="-34" to="80" z="60" /></div>}
+  <div class="facts"><p class="crumbs"><a href="/products/">Products</a> / <a href={`/range/${p.cat}/`}>{p.category.name}</a></p><p class="lede">{p.short}</p><div class="btns"><a class="btn" href={`/contact/?product=${encodeURIComponent(p.name)}`}>Ask about {p.name}</a></div>{p.warning && <p class="warn" role="note"><b>Warning.</b> {p.warning}</p>}</div>
+</section>
+{p.benefits.length > 0 && <section class="does" data-scene data-head="light">
+  <div class="hold"><div class="shot"><Pack p={p} mode="spin" from="-28" to="372" /></div></div>
+  <div class="list"><h2 data-press="92">What it does</h2><ol>{p.benefits.map((b) => <li data-rise>{b}</li>)}</ol>{p.quote && <p class="quote">{p.quote}</p>}</div>
+</section>}
+<section class="sec wrap over bg-paper info" data-head="light"><h2 data-press="92">On the pack</h2>
+  <dl class="spec"><div><dt>Type</dt><dd>{p.type}</dd></div>{p.species && <div><dt>For</dt><dd>{p.species}</dd></div>}<div><dt>{p.sizes.length > 1 ? 'Pack sizes' : 'Pack size'}</dt><dd>{p.sizes.map((s) => <span class="sz"><b>{s[0]}</b> shipped {s[1]}</span>)}</dd></div>{(p.label || []).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+    {caa && <div><dt>CAA registration</dt><dd>{caa.no}, valid to {caa.until}. <a href={site.caaSearch}>Check the register</a></dd></div>}
+    <div><dt>Dosage</dt><dd>Follow the label, or <a href={site.phoneHref}>call us</a> with your pond size and water report.</dd></div></dl>
+  {solves.length > 0 && <div class="solves"><h3>Used for</h3><ul>{solves.map((q) => <li><a href={`/pond-problems/#${q.id}`}>{q.see}</a></li>)}</ul></div>}
+</section>
+{more.length > 0 && <section class="sec wrap over bg-2" data-head="light"><h2 data-press="92">Works alongside</h2><div class="cards" style="margin-top:2.4rem">{more.map((m, k) => <Card p={m} i={k + i} />)}</div><p class="nx"><a class="go" href={`/products/${next.slug}/`}>Next product: {next.name}</a></p></section>}
+<Cta title={`Ask about ${p.name}.`} text="Tell us your pond size and what you see in the water. We will come back with dosage and price." product={p.name} />
+</div></Base>
+<style>
+  .hero { position: relative; min-height: max(100svh, 42rem); background: var(--c1); color: #fff; overflow: clip; } .hero :global(.tiles) { right: 0; top: 0; height: 100%; width: auto; opacity: .55; }
+  .hero h1 { position: absolute; left: var(--pad); right: 0; top: 17svh; font-size: min(calc((91vw - var(--pad) - min(74svh, 74vw) * var(--a)) / var(--em)), 30svh, 16vw); --w: 128; line-height: .86; letter-spacing: -.02em; text-wrap: wrap; } .hero:not(.bare) h1 { right: calc(8vw + min(74svh, 74vw) * var(--a)); }
+  .hero .shot { position: absolute; z-index: 2; height: min(74svh, 74vw); right: 9vw; top: 16svh; } .hero.bare h1 { font-size: min(calc(88vw / var(--em)), 20svh, 17vw); max-width: 6em; }
+  .facts { position: absolute; z-index: 3; left: var(--pad); bottom: clamp(1.5rem, 6svh, 4rem); width: min(30rem, 42vw); display: grid; gap: 1.2rem; } .hero.bare :global(.tiles) { height: 62%; top: auto; bottom: 0; } .facts .btn { --gapc: var(--c1); } .warn { background: #fff; color: var(--bad); padding: .8rem 1.1rem .65rem; border-radius: .9rem .9rem .9rem .2rem; font-weight: 560; }
+  .does { position: relative; display: grid; grid-template-columns: 1fr 1.05fr; background: var(--paper); } .hold { position: sticky; top: 0; height: 100vh; display: grid; align-items: center; } .hold .shot { height: min(70vh, 56vw); } .list { padding: 24vh var(--pad) 30vh 0; } .list ol { margin-top: 12vh; display: grid; gap: 17vh; } .list li { font-size: clamp(1.7rem, 3.1vw, 3.1rem); line-height: 1.12; font-weight: 620; letter-spacing: -.01em; padding-top: 1.1rem; border-top: 4px solid var(--c1); text-wrap: balance; } .quote { margin-top: 17vh; font: 800 clamp(1.8rem, 3.4vw, 3.4rem)/1.02 var(--display); font-stretch: 92%; color: var(--c1); }
+  .info { display: grid; gap: 2.4rem; } .sz { display: inline-block; margin-right: 1.8rem; } .solves ul { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; } .solves a { display: inline-block; padding: .55rem 1.15rem .42rem; border: 2px solid var(--ink); border-radius: 99px; text-decoration: none; font-weight: 560; } .solves a:hover { background: var(--ink); color: #fff; } .nx { margin-top: 2.4rem; font-size: 1.2rem; }
+  @media (max-width: 760px) { .hero { min-height: max(100svh, 47rem); } .hero h1 { top: 5.6rem; font-size: min(calc(89vw / var(--em)), 18vw); } .hero:not(.bare) h1 { right: 0; } .hero.bare h1 { font-size: min(calc(89vw / var(--em)), 18vw); } .hero.bare { min-height: 82svh; } .hero .shot { height: 43svh; right: 0; left: 0; top: 23svh; } .facts { width: auto; right: var(--pad); bottom: 1.6rem; } .hero :global(.tiles) { width: 60%; height: auto; }
+    .does { display: block; } .hold { height: 52vh; top: 0; z-index: 1; background: linear-gradient(var(--paper) 88%, transparent); } .hold .shot { height: 38vh; margin-top: 3rem; } .list { padding: 6vh var(--pad) 16vh; } .list ol { gap: 9vh; margin-top: 6vh; } }
+</style>

@@ -1,0 +1,9 @@
+---
+// Quarter-circle tiles, taken from the pattern printed on Anique packs.
+interface Props { cols?: number; rows?: number; seed?: number; a?: string; b?: string; class?: string }
+const { cols = 3, rows = 4, seed = 3, a = 'var(--c2)', b = 'rgb(255 255 255 / .22)', class: k = '' } = Astro.props;
+let s = seed * 9301 + 49297; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+const q = ['M0 0H1A1 1 0 0 1 0 1Z', 'M0 0H1V1A1 1 0 0 1 0 0Z', 'M1 0V1H0A1 1 0 0 1 1 0Z', 'M0 0A1 1 0 0 1 1 1H0Z', 'M0 0A1 1 0 0 1 1 1A1 1 0 0 1 0 0Z', 'M1 0A1 1 0 0 1 0 1A1 1 0 0 1 1 0Z'];
+const cells = []; for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const edge = (x + 1) / cols - y / rows; if (rnd() < 0.42 + edge * 0.55) cells.push({ x, y, d: q[Math.floor(rnd() * q.length)], f: rnd() < 0.66 ? a : b }); }
+---
+<svg class={`tiles ${k}`} viewBox={`0 0 ${cols} ${rows}`} aria-hidden="true" focusable="false">{cells.map((c) => <path d={c.d} transform={`translate(${c.x} ${c.y})`} fill={c.f} />)}</svg>

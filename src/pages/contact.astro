@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro'; import { site } from '../data/site.js'; import { products } from '../data/products.js';
+---
+<Base title="Contact | Anique Bio Solutions" desc="Call +91 949 230 1188 or send an enquiry about aqua medicines and health care products to Anique Bio Solutions, Hydar Nagar, Hyderabad.">
+<section class="wrap grid"><div class="side"><h1>Tell us about the pond.</h1>
+  <p class="tel"><a href={site.phoneHref}>{site.phone}</a></p><p><a href={`mailto:${site.email}`}>{site.email}</a></p><address>{site.address.map((l) => <>{l}<br /></>)}</address><p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Mitra Hills, Hydar Nagar, Hyderabad 500085')}`}>Open in Google Maps</a></p></div>
+  <form data-enquiry data-to={site.email} novalidate>
+    <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name" aria-describedby="name-e" /><p class="err" id="name-e" hidden>Enter your name.</p></div>
+    <div><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required pattern="[0-9+\(\) \-]{8,}" autocomplete="tel" aria-describedby="phone-e" /><p class="err" id="phone-e" hidden>Enter a phone number with at least 8 digits.</p></div>
+    <div><label for="place">Town or district</label><input id="place" name="place" autocomplete="address-level2" /></div>
+    <div><label for="role">You are</label><select id="role" name="role"><option>A farmer</option><option>A dealer</option><option>A consultant</option><option>Something else</option></select></div>
+    <div class="full"><label for="product">Product</label><select id="product" name="product"><option value="">Not sure yet</option>{products.map((p) => <option value={p.name}>{p.name}</option>)}</select></div>
+    <div class="full"><label for="message">What do you see in the pond?</label><textarea id="message" name="message" rows="5"></textarea></div>
+    <div class="full btns"><button class="btn" type="submit">Write the email</button><button class="btn line" type="button" data-copy>Copy the message</button></div>
+    <p class="full" data-note hidden role="status">Your email app should now be open with the message filled in. Press send there. If nothing opened, copy the message and call or email us.</p>
+  </form></section>
+</Base>
+<style>
+  .grid { padding-block: clamp(8rem, 14vw, 11rem) var(--sec); display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem 6vw; align-items: start; } .side { display: grid; gap: 1.1rem; } .side h1 { font-size: min(7vw, 6.4rem); --w: 104; margin-bottom: 1rem; } .tel a { font: 800 clamp(1.6rem, 2.8vw, 2.7rem)/1.1 var(--display); font-stretch: 100%; color: var(--blue); text-decoration: none; } address { font-style: normal; }
+  form { background: #fff; border-radius: 2rem 2rem 2rem .5rem; padding: clamp(1.4rem, 3vw, 2.8rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem 1.2rem; } .full { grid-column: 1 / -1; } label { display: block; font-weight: 620; margin-bottom: .35rem; } input, select, textarea { width: 100%; min-height: 3.1rem; border: 2px solid #6d8a86; border-radius: .8rem; padding: .7rem .95rem .55rem; background: #fff; } input:hover, select:hover, textarea:hover { border-color: var(--ink); } [aria-invalid='true'] { border-color: var(--bad); } .err { color: var(--bad); margin-top: .35rem; font-size: 1rem; }
+  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .side h1 { font-size: 11.6vw; } } @media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } }
+</style>
