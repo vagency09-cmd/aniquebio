@@ -1,9 +1,10 @@
 ---
 import '../styles/global.css';
-import { site, nav } from '../data/site.js'; import { categories } from '../data/products.js';
+import Footer from '../components/Footer.astro';
+import { site, nav } from '../data/site.js';
 const { title, desc, stage, head = 'light', image = '/og.jpg', schema } = Astro.props;
 const path = Astro.url.pathname, canon = new URL(path, site.url).href;
-const org = { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, description: 'Aqua medicines and health care products company, Hyderabad, India.', url: site.url, logo: `${site.url}/logo-stacked.svg`, telephone: site.phone, email: site.email, address: { '@type': 'PostalAddress', streetAddress: 'Plot no 170, Mitra Hills, Hydar Nagar', addressLocality: 'Hyderabad', postalCode: '500085', addressRegion: 'Telangana', addressCountry: 'IN' } };
+const org = { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, description: 'Aqua medicines and health care products company, Hyderabad, India.', url: site.url, logo: `${site.url}/logo.svg`, telephone: site.phone, email: site.email, address: { '@type': 'PostalAddress', streetAddress: 'Plot no 170, Mitra Hills, Hydar Nagar', addressLocality: 'Hyderabad', postalCode: '500085', addressRegion: 'Telangana', addressCountry: 'IN' } };
 ---
 <!doctype html>
 <html lang="en">
@@ -18,7 +19,7 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: s
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="head" data-on={head}>
-    <a class="logo" href="/" aria-label="Anique Bio Solutions, home"><img class="col" src="/logo.svg" alt="" width="196" height="60" /><img class="rev" src="/logo-rev.svg" alt="" width="196" height="60" /></a>
+    <a class="logo" href="/" aria-label="Anique Bio Solutions, home"><img src="/logo.svg" alt="" width="281" height="297" /></a>
     <nav aria-label="Main"><ul>{nav.map(([n, h]) => <li><a href={h} aria-current={path.startsWith(h) || (h === '/products/' && path.startsWith('/range/')) ? 'page' : undefined}>{n}</a></li>)}</ul></nav>
     <a class="btn" href="/contact/">Contact</a>
     <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
@@ -26,12 +27,7 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: s
   <div class="menu" id="menu" inert><nav aria-label="Mobile"><ul>{[...nav, ['Contact', '/contact/']].map(([n, h]) => <li><a href={h}>{n}</a></li>)}</ul></nav><p><a href={site.phoneHref}>{site.phone}</a></p></div>
   {stage && <canvas id="stage" data-kind={stage} aria-hidden="true"></canvas>}
   <main id="main"><slot /></main>
-  <footer class="foot" data-head="dark"><div class="cols">
-    <div><img src="/logo-rev.svg" alt="Anique Bio Solutions" width="240" height="73" loading="lazy" /><p>Aqua medicines and health care products for shrimp and fish farming.</p></div>
-    <div><h2>Products</h2><ul>{categories.map((c) => <li><a href={`/range/${c.slug}/`}>{c.name}</a></li>)}</ul></div>
-    <div><h2>Company</h2><ul>{[...nav.slice(1), ['Contact', '/contact/']].map(([n, h]) => <li><a href={h}>{n}</a></li>)}</ul></div>
-    <address><h2>Contact</h2>{site.address.map((l) => <>{l}<br /></>)}<br /><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></address>
-  </div><div class="end"><span>© {new Date().getFullYear()} {site.name}</span><span>ISO 9001:2015 certified company</span></div></footer>
+  <Footer />
   <script>import '../scripts/app.js';</script>
 </body>
 </html>

@@ -11,7 +11,7 @@ let lenis; if (!reduced) { lenis = new Lenis({ lerp: 0.105, wheelMultiplier: 1, 
 
 // ---- header: colours follow the section underneath it
 const head = document.querySelector('.head'), themed = [...document.querySelectorAll('[data-head]')];
-let ly = scrollY; const onScroll = () => { let t = 'light'; const y = 40; for (const s of themed) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) t = s.dataset.head; } head.dataset.on = t; const now = scrollY; head.classList.toggle('is-away', now > ly + 2 && now > 260 && !root.classList.contains('menu-open')); if (now < ly - 2) head.classList.remove('is-away'); head.classList.toggle('is-stuck', now > 30); ly = now; };
+let ly = scrollY; const onScroll = () => { let t = 'light', over = null; const y = 40; for (const s of themed) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { t = s.dataset.head; over = s; } } head.dataset.on = t; if (over?.matches('.foot')) head.style.setProperty('--headbg', '#0a6433'); else head.style.removeProperty('--headbg'); const now = scrollY; head.classList.toggle('is-away', now > ly + 2 && now > 260 && !root.classList.contains('menu-open')); if (now < ly - 2) head.classList.remove('is-away'); head.classList.toggle('is-stuck', now > 30); ly = now; };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const burger = document.querySelector('.burger'), menu = document.querySelector('.menu');
 const setMenu = (o) => { root.classList.toggle('menu-open', o); burger.setAttribute('aria-expanded', o); menu.inert = !o; if (o) { lenis?.stop(); menu.querySelector('a')?.focus(); } else lenis?.start(); };
@@ -23,6 +23,10 @@ if (!reduced) {
   document.querySelectorAll('[data-rise]').forEach((el) => { const kids = el.dataset.rise === 'kids' ? [...el.children] : [el]; gsap.from(kids, { y: 34, autoAlpha: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07, clearProps: 'all', scrollTrigger: { trigger: el, start: 'top 86%', once: true } }); });
   document.querySelectorAll('[data-drift]').forEach((el) => { gsap.fromTo(el, { yPercent: -(+el.dataset.drift) }, { yPercent: +el.dataset.drift, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }); });
 }
+
+// ---- phone: each shrimp step holds still under the shrimp, then clears away before it would touch it
+const steps = [...document.querySelectorAll('.step > *')];
+if (steps.length) { const phone = matchMedia('(max-width: 760px)'); const f = () => { for (const el of steps) { let k = 1; if (phone.matches) { const rest = parseFloat(getComputedStyle(el).top) || 0, top = el.getBoundingClientRect().top; k = Math.min(1, Math.max(0, 1 - (rest - 4 - top) / (innerHeight * 0.07))); } if (k === el._k) continue; el._k = k; el.style.opacity = k < 1 ? k : ''; el.style.visibility = k ? '' : 'hidden'; } }; addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f(); }
 
 // ---- sideways range rail
 const rail = document.querySelector('[data-rail]');

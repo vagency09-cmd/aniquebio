@@ -3,3 +3,5 @@ const W = { 0: 0.808, 1: 0.776, 2: 0.832, 3: 0.832, 4: 0.808, 5: 0.824, 6: 0.832
 const word = (w) => [...w].reduce((n, c) => n + (W[c] ?? 0.9) - 0.02, 0);
 /** Width in em of the longest word in a name (letter-spacing of -0.02em included). */
 export const longest = (name) => +Math.max(...name.split(' ').map(word)).toFixed(2);
+/** Width in em when the name is set on two lines at most, split where it is narrowest. */
+export const twoLines = (name) => { const w = name.split(' '); if (w.length < 3) return longest(name); return +Math.min(...w.slice(1).map((_, i) => Math.max(word(w.slice(0, i + 1).join(' ')), word(w.slice(i + 1).join(' '))))).toFixed(2); };

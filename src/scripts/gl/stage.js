@@ -76,7 +76,7 @@ export class Stage {
     let x = r.left + w / 2, y = p.el.dataset.stand !== undefined ? r.bottom - hh / 2 : r.top + h / 2;
     y += Math.sin(t * 1.05 + p.seed) * 5 * f; x += Math.sin(t * 0.6 + p.seed * 2) * 3 * f;
     const [wx, wy, k] = this.world(x, y, p.z); m.position.set(wx, wy, p.z);
-    m.scale.setScalar(hh * k * (0.86 + 0.14 * p.show)); m.rotation.set(this.ptr.y * 0.05 + (p.tiltX || 0), p.ry + p.drag, THREE.MathUtils.degToRad(p.lean) + Math.sin(t * 0.8 + p.seed) * 0.022 * f);
+    m.scale.setScalar(Math.max(1e-4, hh * k * (0.86 + 0.14 * p.show) * (p.el.parentElement._k ?? 1))); m.rotation.set(this.ptr.y * 0.05 + (p.tiltX || 0), p.ry + p.drag, THREE.MathUtils.degToRad(p.lean) + Math.sin(t * 0.8 + p.seed) * 0.022 * f);
     if (p.shadow) { const pw = hh * a * k; p.shadow.visible = true; p.shadow.position.set(wx, wy - hh * k * 0.492, p.z); p.shadow.scale.set(pw * 1.55, pw * 0.34, 1); }
     return true;
   }
