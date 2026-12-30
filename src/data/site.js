@@ -13,9 +13,9 @@ export const site = {
   exports: ['Bangladesh', 'Vietnam'],
 };
 export const nav = [
+  ['About', '/about/'],
   ['Products', '/products/'],
   ['Pond problems', '/pond-problems/'],
   ['Quality', '/quality/'],
-  ['About', '/about/'],
   ['Dealers', '/dealers/'],
 ];

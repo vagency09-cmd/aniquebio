@@ -2,7 +2,7 @@
 // The footer follows the Super Gel label: yellow wave, green panel, farmer, yellow information band, white strip, fish and shrimp border.
 import { site, nav } from '../data/site.js'; import { categories, products, problems } from '../data/products.js'; import { register } from '../data/caa.js';
 const see = ['ammonia', 'black-soil', 'soft-shell', 'white-faeces', 'infection'].map((id) => problems.find((q) => q.id === id));
-const company = [...nav.slice(1), ['Contact', '/contact/']];
+const company = [...['/pond-problems/', '/quality/', '/about/', '/dealers/'].map((h) => nav.find((n) => n[1] === h)), ['Contact', '/contact/']];
 ---
 <footer class="foot" data-head="dark">
   <img class="wave" src="/brand/wave.svg" alt="" width="1600" height="72" />
